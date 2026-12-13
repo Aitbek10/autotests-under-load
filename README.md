@@ -1,5 +1,11 @@
 # Автотесты под нагрузкой: Locust + Playwright
 
+[![Load tests](https://github.com/Aitbek10/autotests-under-load/actions/workflows/load-tests.yml/badge.svg)](https://github.com/Aitbek10/autotests-under-load/actions/workflows/load-tests.yml)
+![Python](https://img.shields.io/badge/Python-3.12%2B-3776AB?logo=python&logoColor=white)
+![Locust](https://img.shields.io/badge/Locust-2.48-2E7D32)
+![Playwright](https://img.shields.io/badge/Playwright-1.66-2EAD33?logo=playwright&logoColor=white)
+![pytest](https://img.shields.io/badge/pytest-9.2-0A9EDC?logo=pytest&logoColor=white)
+
 Учебный проект нагрузочного тестирования на Python: автотесты, которые проверяют сайт под нагрузкой.
 
 *Training load-testing project for the Sauce Demo shop: HTTP load with Locust and concurrent real-browser checkouts with Playwright, checked against SLA thresholds by pytest.*
