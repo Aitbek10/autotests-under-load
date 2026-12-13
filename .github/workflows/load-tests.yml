@@ -1,0 +1,45 @@
+name: Load tests
+
+# Нагрузку не запускаем на каждый push: только вручную
+# (вкладка Actions → Load tests → Run workflow).
+on:
+  workflow_dispatch:
+    inputs:
+      http_users:
+        description: "HTTP: сколько виртуальных пользователей (до 50)"
+        default: "10"
+      http_duration_sec:
+        description: "HTTP: длительность, секунд"
+        default: "60"
+      browser_users:
+        description: "Браузер: сколько пользователей одновременно (до 20)"
+        default: "5"
+
+jobs:
+  load:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          pip install -r requirements.txt
+          playwright install --with-deps chromium
+
+      - name: Run load tests
+        env:
+          HTTP_USERS: ${{ inputs.http_users }}
+          HTTP_DURATION_SEC: ${{ inputs.http_duration_sec }}
+          BROWSER_USERS: ${{ inputs.browser_users }}
+        run: pytest --html=report/report.html --self-contained-html
+
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: load-test-report
+          path: report/
